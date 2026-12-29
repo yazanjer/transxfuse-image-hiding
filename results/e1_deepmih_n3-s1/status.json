@@ -1,0 +1,8 @@
+{
+ "run": "e1_deepmih_n3-s1",
+ "status": "finished",
+ "step": 10000,
+ "steps": 10000,
+ "best": 26.837200164794922,
+ "time": 1790411398.657919
+}

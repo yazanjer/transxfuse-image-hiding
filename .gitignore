@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.pt
+*.pth
+*.safetensors
+*.parquet
+/data/
+/out/
+/work/
+*.egg-info/
+.pytest_cache/

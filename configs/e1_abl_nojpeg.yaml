@@ -1,0 +1,6 @@
+run: e1_abl_nojpeg
+inherit: base.yaml
+n_secrets: 1
+model: {kind: transxfuse}
+train: {jpeg_in_loop: false}
+loss: {lpips: 0.5, msssim: 0.25, linf: 0.05, rec: 1.0, drift: 0.1}

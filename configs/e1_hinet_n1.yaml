@@ -1,0 +1,5 @@
+run: e1_hinet_n1
+inherit: base.yaml
+model: {kind: hinet}
+loss: {rec: 5.0, guide: 1.0, low: 1.0}
+n_secrets: 1

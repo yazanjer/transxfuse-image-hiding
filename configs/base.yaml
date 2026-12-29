@@ -1,0 +1,45 @@
+# Shared recipe for every E-I run (matched budget / data / resolution / degradation / batch / optimiser).
+# Frozen in PREREGISTRATION.md before the first GPU launch. Per-run files override only
+# the model, n_secrets, loss weights (each method's own objective) and the ablation switch.
+seed: 0
+n_secrets: 1
+precision: bf16
+deterministic: false  # cuDNN autotuning + TF32 (bench: deterministic kernels ~2x slower); data order,
+cudnn_benchmark: true # initialisation and augmentation remain seed-determined
+channels_last: true
+lpips_pretrained: true
+model: {kind: transxfuse}
+loss: {}              # each method sets its own objective in its row file
+train:
+  steps: 10000          # fixed from the throughput probe so the grid fits the E-I cap (PREREGISTRATION §4)
+  batch: 16             # covers per step (images per step = batch * (N + 1))
+  size: 256
+  lr: 3.0e-4            # lr pilot 2 (PREREGISTRATION §3): 3e-4 won for TransXFuse and HiNet; DeepMIH-style inherits
+  lr_min: 3.0e-6
+  warmup: 1000
+  weight_decay: 1.0e-4
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  clip: 1.0
+  q_lo: 50
+  q_hi: 95
+  jpeg_round: cubic
+  jpeg_in_loop: true
+  curriculum: {hold: 1000, ramp: 2000}  # steps; see train.curriculum (lr pilot finding, 25 Sep)
+  workers: 10
+  log_every: 200
+val:
+  every: 1000
+  groups: 128           # 512 held-out images from the training source
+  jpeg_q: 75
+  patience_evals: 10
+select:
+  rule: composite
+  weights: {stego: 0.5, rec_clean: 0.25, rec_jpeg: 0.25}
+  stego_cap: 45.0       # dB; an unmodified cover would otherwise score 100
+eval:
+  checkpoints: [best, final]
+  channels: [png, jpeg90, jpeg75, jpeg50]
+  coco_groups: 1000     # COCO val2017 images 0..3999 (sorted), consecutive groups of four
+  div2k_groups: 100     # DIV2K valid 0801..0900, cyclic groups (every image once per role)
+  batch: 16

@@ -1,0 +1,8 @@
+{
+ "run": "e1_abl_nocnn-s0",
+ "status": "finished",
+ "step": 10000,
+ "steps": 10000,
+ "best": 30.98579978942871,
+ "time": 1790365833.2114675
+}

@@ -1,0 +1,6 @@
+run: e1_deepmih_n3
+inherit: base.yaml
+model: {kind: deepmih}
+loss: {rec: 2.0, guide: 1.0, low: 1.0, imp: 1.0}
+n_secrets: 3
+train: {micro_batches: 4}   # activation memory: batch 16 does not fit 80 GB in one pass; exact gradient accumulation

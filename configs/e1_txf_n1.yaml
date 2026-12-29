@@ -1,0 +1,5 @@
+run: e1_txf_n1
+inherit: base.yaml
+model: {kind: transxfuse}
+n_secrets: 1
+loss: {lpips: 0.5, msssim: 0.25, linf: 0.05, rec: 1.0, drift: 0.1}
